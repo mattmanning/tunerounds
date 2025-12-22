@@ -1,0 +1,20 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="max-w-4xl mx-auto text-center">
+    <h1 class="text-5xl font-bold text-gray-900 mb-4">Welcome to TuneRounds</h1>
+    <p class="text-xl text-gray-600 mb-8">
+      Discover new music with friends through themed song competitions
+    </p>
+
+    <% if user_signed_in? %>
+      <div class="space-y-4">
+        <p class="text-lg">Welcome back, <%= current_user.display_name %>!</p>
+        <%= button_to "Logout", logout_path, method: :delete, class: "px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700" %>
+      </div>
+    <% else %>
+      <div class="space-x-4">
+        <%= link_to "Sign Up", signup_path, class: "inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700" %>
+        <%= link_to "Login", login_path, class: "inline-block px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700" %>
+      </div>
+    <% end %>
+  </div>
+</div>
