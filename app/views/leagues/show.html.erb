@@ -1,0 +1,94 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="mb-6">
+    <div class="flex justify-between items-start mb-4">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2"><%= @league.name %></h1>
+        <div class="flex gap-2 items-center text-sm text-gray-600">
+          <span class="px-2 py-1 bg-gray-100 rounded"><%= @league.privacy.titleize %></span>
+          <span>Created by <%= @league.admin.display_name %></span>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <% if @league.admin == current_user %>
+          <%= link_to "Edit League", edit_league_path(@league), class: "px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700" %>
+        <% elsif !@league.member?(current_user) %>
+          <%= button_to "Join League", join_league_path(@league), method: :post, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700" %>
+        <% else %>
+          <%= button_to "Leave League", leave_league_path(@league), method: :delete, data: { confirm: "Are you sure?" }, class: "px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700" %>
+        <% end %>
+      </div>
+    </div>
+
+    <% if @league.description.present? %>
+      <p class="text-gray-700"><%= @league.description %></p>
+    <% end %>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2">
+      <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-semibold text-gray-900">Rounds</h2>
+          <% if @league.admin == current_user %>
+            <%= link_to "Create Round", "#", class: "px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm" %>
+          <% end %>
+        </div>
+
+        <% if @rounds.any? %>
+          <div class="space-y-3">
+            <% @rounds.each do |round| %>
+              <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h3 class="font-semibold text-gray-900">Round <%= round.round_number %>: <%= round.theme %></h3>
+                    <p class="text-sm text-gray-600 mt-1"><%= round.theme_description %></p>
+                  </div>
+                  <%= link_to "View", "#", class: "text-blue-600 hover:underline text-sm" %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-gray-600">No rounds yet. <%= "Create the first round!" if @league.admin == current_user %></p>
+        <% end %>
+      </div>
+
+      <% if @league.member?(current_user) %>
+        <div class="bg-white border border-gray-200 rounded-lg p-6">
+          <h2 class="text-xl font-semibold text-gray-900 mb-4">Invite Members</h2>
+          <p class="text-sm text-gray-600 mb-3">Share this invite link with friends:</p>
+          <div class="flex gap-2">
+            <input type="text" value="<%= join_league_url(@league.invite_code) %>" readonly class="flex-1 px-3 py-2 border border-gray-300 rounded-lg bg-gray-50" id="invite-link">
+            <button onclick="copyInviteLink()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Copy</button>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="lg:col-span-1">
+      <div class="bg-white border border-gray-200 rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Members (<%= @members.count %>)</h2>
+        <ul class="space-y-2">
+          <% @members.each do |member| %>
+            <li class="flex items-center justify-between">
+              <span class="text-gray-900"><%= member.user.display_name %></span>
+              <% if member.user == @league.admin %>
+                <span class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded">Admin</span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function copyInviteLink() {
+  const input = document.getElementById('invite-link');
+  input.select();
+  document.execCommand('copy');
+  alert('Invite link copied to clipboard!');
+}
+</script>

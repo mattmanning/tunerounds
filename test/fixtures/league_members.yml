@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  league: one
+  user: one
+  joined_at: 2025-12-22 16:45:44
+  status: 1
+
+two:
+  league: two
+  user: two
+  joined_at: 2025-12-22 16:45:44
+  status: 1

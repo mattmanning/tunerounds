@@ -1,0 +1,72 @@
+  [1m[35mSQL (0.5ms)[0m  [1m[35mSET search_path TO public /*application='Tunerounds'*/[0m
+  [1m[35m (246.3ms)[0m  [1m[35mCREATE DATABASE "tunerounds_development" ENCODING = 'unicode' /*application='Tunerounds'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='Tunerounds'*/[0m
+  [1m[35m (49.6ms)[0m  [1m[35mCREATE DATABASE "tunerounds_test" ENCODING = 'unicode' /*application='Tunerounds'*/[0m
+  [1m[35m (15.6ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='Tunerounds'*/[0m
+  [1m[35m (2.9ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Tunerounds'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-12-22 21:16:39.585216', '2025-12-22 21:16:39.585218') RETURNING "key" /*application='Tunerounds'*/[0m
+Migrating to CreateActiveStorageTables (20251222211405)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN /*application='Tunerounds'*/[0m
+  [1m[35m (6.1ms)[0m  [1m[35mCREATE TABLE "active_storage_blobs" ("id" bigserial primary key, "key" character varying NOT NULL, "filename" character varying NOT NULL, "content_type" character varying, "metadata" text, "service_name" character varying NOT NULL, "byte_size" bigint NOT NULL, "checksum" character varying, "created_at" timestamp(6) NOT NULL) /*application='Tunerounds'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_blobs_on_key" ON "active_storage_blobs" ("key") /*application='Tunerounds'*/[0m
+  [1m[35m (4.9ms)[0m  [1m[35mCREATE TABLE "active_storage_attachments" ("id" bigserial primary key, "name" character varying NOT NULL, "record_type" character varying NOT NULL, "record_id" bigint NOT NULL, "blob_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_c3b3935057"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+) /*application='Tunerounds'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE INDEX "index_active_storage_attachments_on_blob_id" ON "active_storage_attachments" ("blob_id") /*application='Tunerounds'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_attachments_uniqueness" ON "active_storage_attachments" ("record_type", "record_id", "name", "blob_id") /*application='Tunerounds'*/[0m
+  [1m[35m (3.6ms)[0m  [1m[35mCREATE TABLE "active_storage_variant_records" ("id" bigserial primary key, "blob_id" bigint NOT NULL, "variation_digest" character varying NOT NULL, CONSTRAINT "fk_rails_993965df05"
+FOREIGN KEY ("blob_id")
+  REFERENCES "active_storage_blobs" ("id")
+) /*application='Tunerounds'*/[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_active_storage_variant_records_uniqueness" ON "active_storage_variant_records" ("blob_id", "variation_digest") /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251222211405') RETURNING "version" /*application='Tunerounds'*/[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT /*application='Tunerounds'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_advisory_unlock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Tunerounds'*/[0m
+Migrating to CreateUsers (20251222211814)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Tunerounds'*/[0m
+  [1m[35m (5.6ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "email" character varying NOT NULL, "password_digest" character varying NOT NULL, "display_name" character varying NOT NULL, "verified_at" timestamp(6), "verification_token" character varying, "password_reset_token" character varying, "password_reset_sent_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='Tunerounds'*/[0m
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email") /*application='Tunerounds'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_verification_token" ON "users" ("verification_token") /*application='Tunerounds'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_password_reset_token" ON "users" ("password_reset_token") /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251222211814') RETURNING "version" /*application='Tunerounds'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT /*application='Tunerounds'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[34mSELECT pg_advisory_unlock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Tunerounds'*/[0m
+Migrating to CreateLeagues (20251222214516)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Tunerounds'*/[0m
+  [1m[35m (13.2ms)[0m  [1m[35mCREATE TABLE "leagues" ("id" bigserial primary key, "name" character varying NOT NULL, "description" text, "admin_id" bigint NOT NULL, "privacy" integer DEFAULT 0 NOT NULL, "max_participants" integer, "points_config" jsonb DEFAULT '{"1":10,"2":7,"3":5,"4":3,"5":1}', "invite_code" character varying, "allow_late_submissions" boolean DEFAULT FALSE, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_05c3c8895a"
+FOREIGN KEY ("admin_id")
+  REFERENCES "users" ("id")
+) /*application='Tunerounds'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE INDEX "index_leagues_on_admin_id" ON "leagues" ("admin_id") /*application='Tunerounds'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_leagues_on_invite_code" ON "leagues" ("invite_code") /*application='Tunerounds'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE INDEX "index_leagues_on_privacy" ON "leagues" ("privacy") /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251222214516') RETURNING "version" /*application='Tunerounds'*/[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT /*application='Tunerounds'*/[0m
+Migrating to CreateLeagueMembers (20251222214544)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*application='Tunerounds'*/[0m
+  [1m[35m (4.6ms)[0m  [1m[35mCREATE TABLE "league_members" ("id" bigserial primary key, "league_id" bigint NOT NULL, "user_id" bigint NOT NULL, "joined_at" timestamp(6) NOT NULL, "status" integer DEFAULT 0 NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_5016f9ff26"
+FOREIGN KEY ("league_id")
+  REFERENCES "leagues" ("id")
+, CONSTRAINT "fk_rails_dea604214a"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='Tunerounds'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE INDEX "index_league_members_on_league_id" ON "league_members" ("league_id") /*application='Tunerounds'*/[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE INDEX "index_league_members_on_user_id" ON "league_members" ("user_id") /*application='Tunerounds'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_league_members_on_league_id_and_user_id" ON "league_members" ("league_id", "user_id") /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251222214544') RETURNING "version" /*application='Tunerounds'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='Tunerounds'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m

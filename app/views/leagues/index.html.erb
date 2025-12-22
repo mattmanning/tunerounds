@@ -1,0 +1,48 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Leagues</h1>
+    <%= link_to "Create New League", new_league_path, class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700" %>
+  </div>
+
+  <div class="mb-8">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4">My Leagues</h2>
+    <% if @my_leagues.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <% @my_leagues.each do |league| %>
+          <div class="border border-gray-200 rounded-lg p-4 hover:shadow-lg transition">
+            <h3 class="text-xl font-semibold text-gray-900 mb-2"><%= league.name %></h3>
+            <p class="text-gray-600 text-sm mb-3 line-clamp-2"><%= league.description %></p>
+            <div class="flex items-center justify-between text-sm text-gray-500 mb-3">
+              <span class="px-2 py-1 bg-gray-100 rounded"><%= league.privacy.titleize %></span>
+              <span><%= league.users.count %> members</span>
+            </div>
+            <%= link_to "View League", league_path(league), class: "block text-center px-3 py-2 bg-gray-100 hover:bg-gray-200 rounded" %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-600">You haven't joined any leagues yet. Create one or join a public league below!</p>
+    <% end %>
+  </div>
+
+  <div>
+    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Public Leagues</h2>
+    <% if @public_leagues.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <% @public_leagues.each do |league| %>
+          <div class="border border-gray-200 rounded-lg p-4 hover:shadow-lg transition">
+            <h3 class="text-xl font-semibold text-gray-900 mb-2"><%= league.name %></h3>
+            <p class="text-gray-600 text-sm mb-3 line-clamp-2"><%= league.description %></p>
+            <div class="flex items-center justify-between text-sm text-gray-500 mb-3">
+              <span class="px-2 py-1 bg-gray-100 rounded">Public</span>
+              <span><%= league.users.count %> members</span>
+            </div>
+            <%= link_to "View & Join", league_path(league), class: "block text-center px-3 py-2 bg-blue-600 text-white hover:bg-blue-700 rounded" %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-gray-600">No public leagues available right now.</p>
+    <% end %>
+  </div>
+</div>

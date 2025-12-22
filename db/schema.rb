@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_22_211814) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_22_214544) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -42,6 +42,34 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_22_211814) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "league_members", force: :cascade do |t|
+    t.bigint "league_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "joined_at", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["league_id", "user_id"], name: "index_league_members_on_league_id_and_user_id", unique: true
+    t.index ["league_id"], name: "index_league_members_on_league_id"
+    t.index ["user_id"], name: "index_league_members_on_user_id"
+  end
+
+  create_table "leagues", force: :cascade do |t|
+    t.string "name", null: false
+    t.text "description"
+    t.bigint "admin_id", null: false
+    t.integer "privacy", default: 0, null: false
+    t.integer "max_participants"
+    t.jsonb "points_config", default: {"1"=>10, "2"=>7, "3"=>5, "4"=>3, "5"=>1}
+    t.string "invite_code"
+    t.boolean "allow_late_submissions", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_id"], name: "index_leagues_on_admin_id"
+    t.index ["invite_code"], name: "index_leagues_on_invite_code", unique: true
+    t.index ["privacy"], name: "index_leagues_on_privacy"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", null: false
     t.string "password_digest", null: false
@@ -59,4 +87,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_22_211814) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "league_members", "leagues"
+  add_foreign_key "league_members", "users"
+  add_foreign_key "leagues", "users", column: "admin_id"
 end

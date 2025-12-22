@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  description: MyText
+  admin_id: one
+  privacy: 1
+  max_participants: 1
+  points_config: 
+  invite_code: MyString
+  allow_late_submissions: false
+
+two:
+  name: MyString
+  description: MyText
+  admin_id: two
+  privacy: 1
+  max_participants: 1
+  points_config: 
+  invite_code: MyString
+  allow_late_submissions: false

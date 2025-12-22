@@ -27,6 +27,17 @@ Rails.application.routes.draw do
   get "password_reset/:token/edit", to: "password_resets#edit", as: :edit_password_reset
   patch "password_reset/:token", to: "password_resets#update", as: :password_reset
 
+  # Leagues
+  resources :leagues do
+    member do
+      post :join
+      delete :leave
+    end
+  end
+
+  # League invitations
+  get "join/:invite_code", to: "league_invitations#show", as: :join_league
+
   # Defines the root path route ("/")
   root "pages#home"
 end
