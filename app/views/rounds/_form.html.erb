@@ -1,0 +1,50 @@
+<%= form_with model: [league, round], class: "space-y-4" do |f| %>
+  <% if round.errors.any? %>
+    <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+      <ul>
+        <% round.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :theme, class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.text_field :theme, required: true, placeholder: "e.g., Best song from the 90s", class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+  </div>
+
+  <div>
+    <%= f.label :theme_description, "Description (optional)", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.text_area :theme_description, rows: 3, placeholder: "Add more context about this round's theme...", class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <%= f.label :submission_start, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.datetime_local_field :submission_start, required: true, class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+    </div>
+
+    <div>
+      <%= f.label :submission_end, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.datetime_local_field :submission_end, required: true, class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <%= f.label :voting_start, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.datetime_local_field :voting_start, required: true, class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+    </div>
+
+    <div>
+      <%= f.label :voting_end, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.datetime_local_field :voting_end, required: true, class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+    </div>
+  </div>
+
+  <div class="flex gap-3">
+    <%= f.submit class: "px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium" %>
+    <%= link_to "Cancel", league_path(league), class: "px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 font-medium" %>
+  </div>
+<% end %>

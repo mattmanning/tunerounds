@@ -31,7 +31,7 @@
         <div class="flex justify-between items-center mb-4">
           <h2 class="text-2xl font-semibold text-gray-900">Rounds</h2>
           <% if @league.admin == current_user %>
-            <%= link_to "Create Round", "#", class: "px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm" %>
+            <%= link_to "Create Round", new_league_round_path(@league), class: "px-3 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm" %>
           <% end %>
         </div>
 
@@ -44,7 +44,7 @@
                     <h3 class="font-semibold text-gray-900">Round <%= round.round_number %>: <%= round.theme %></h3>
                     <p class="text-sm text-gray-600 mt-1"><%= round.theme_description %></p>
                   </div>
-                  <%= link_to "View", "#", class: "text-blue-600 hover:underline text-sm" %>
+                  <%= link_to "View", league_round_path(@league, round), class: "text-blue-600 hover:underline text-sm" %>
                 </div>
               </div>
             <% end %>

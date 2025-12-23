@@ -70,3 +70,19 @@ FOREIGN KEY ("user_id")
   [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT /*application='Tunerounds'*/[0m
   [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(7644224834172267495) /*application='Tunerounds'*/[0m
   [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Tunerounds'*/[0m
+Migrating to CreateRounds (20251222215533)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Tunerounds'*/[0m
+  [1m[35m (15.2ms)[0m  [1m[35mCREATE TABLE "rounds" ("id" bigserial primary key, "league_id" bigint NOT NULL, "round_number" integer NOT NULL, "theme" character varying NOT NULL, "theme_description" text, "submission_start" timestamp(6) NOT NULL, "submission_end" timestamp(6) NOT NULL, "voting_start" timestamp(6) NOT NULL, "voting_end" timestamp(6) NOT NULL, "status" integer DEFAULT 0 NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_fffdb55e76"
+FOREIGN KEY ("league_id")
+  REFERENCES "leagues" ("id")
+) /*application='Tunerounds'*/[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE INDEX "index_rounds_on_league_id" ON "rounds" ("league_id") /*application='Tunerounds'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_rounds_on_league_id_and_round_number" ON "rounds" ("league_id", "round_number") /*application='Tunerounds'*/[0m
+  [1m[35m (1.7ms)[0m  [1m[35mCREATE INDEX "index_rounds_on_status" ON "rounds" ("status") /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251222215533') RETURNING "version" /*application='Tunerounds'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='Tunerounds'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_advisory_unlock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m

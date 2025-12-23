@@ -33,6 +33,7 @@ Rails.application.routes.draw do
       post :join
       delete :leave
     end
+    resources :rounds
   end
 
   # League invitations

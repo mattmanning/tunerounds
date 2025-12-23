@@ -1,0 +1,71 @@
+class RoundsController < ApplicationController
+  before_action :authenticate_user!
+  before_action :set_league
+  before_action :set_round, only: [:show, :edit, :update, :destroy]
+
+  def index
+    @rounds = @league.rounds.ordered
+  end
+
+  def show
+    authorize @round
+    @submissions = @round.submissions.includes(:user)
+  end
+
+  def new
+    @round = @league.rounds.new
+    authorize @round
+  end
+
+  def create
+    @round = @league.rounds.new(round_params)
+    authorize @round
+
+    if @round.save
+      redirect_to league_round_path(@league, @round), notice: "Round created successfully!"
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+    authorize @round
+  end
+
+  def update
+    authorize @round
+
+    if @round.update(round_params)
+      redirect_to league_round_path(@league, @round), notice: "Round updated successfully!"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    authorize @round
+    @round.destroy
+    redirect_to @league, notice: "Round deleted successfully!"
+  end
+
+  private
+
+  def set_league
+    @league = League.find(params[:league_id])
+  end
+
+  def set_round
+    @round = @league.rounds.find(params[:id])
+  end
+
+  def round_params
+    params.require(:round).permit(
+      :theme,
+      :theme_description,
+      :submission_start,
+      :submission_end,
+      :voting_start,
+      :voting_end
+    )
+  end
+end
