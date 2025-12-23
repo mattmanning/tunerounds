@@ -1,0 +1,73 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">Vote for Your Favorites</h1>
+    <p class="text-gray-600 mb-2"><%= @round.theme %></p>
+    <p class="text-gray-500 text-sm mb-6"><%= @round.league.name %> - Round <%= @round.round_number %></p>
+
+    <%= form_with model: [@round, @vote], class: "space-y-6" do |f| %>
+      <% if @vote.errors.any? %>
+        <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">
+          <ul>
+            <% @vote.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+        <p class="text-sm text-gray-700">
+          <strong>Instructions:</strong> Assign points to each song. Higher points = better song.
+          You can assign the same number of points to multiple songs if you like them equally.
+        </p>
+      </div>
+
+      <%= f.fields_for :vote_details do |vd_form| %>
+        <% submission = vd_form.object.submission %>
+        <%= vd_form.hidden_field :submission_id %>
+
+        <div class="bg-white border border-gray-200 rounded-lg p-6">
+          <div class="flex items-start justify-between">
+            <div class="flex-1">
+              <h3 class="text-xl font-semibold text-gray-900"><%= submission.title %></h3>
+              <p class="text-gray-600 mb-3"><%= submission.artist %></p>
+
+              <% if submission.youtube? && submission.youtube_video_id %>
+                <div class="aspect-video bg-black rounded-lg overflow-hidden mb-4">
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    src="<%= submission.embed_url %>"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+              <% elsif submission.song_url.present? %>
+                <div class="mb-4">
+                  <a href="<%= submission.song_url %>" target="_blank" rel="noopener" class="text-blue-600 hover:underline">
+                    Listen on <%= submission.source_type.titleize %>
+                  </a>
+                </div>
+              <% end %>
+            </div>
+
+            <div class="ml-6 w-32">
+              <%= vd_form.label :points, "Points", class: "block text-sm font-medium text-gray-700 mb-1" %>
+              <%= vd_form.number_field :points,
+                min: 0,
+                max: 10,
+                value: 0,
+                class: "w-full px-3 py-2 text-lg font-semibold border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-center" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="flex gap-3 sticky bottom-4">
+        <%= f.submit "Submit Vote", class: "px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium text-lg shadow-lg" %>
+        <%= link_to "Cancel", league_round_path(@round.league, @round), class: "px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 font-medium text-lg" %>
+      </div>
+    <% end %>
+  </div>
+</div>

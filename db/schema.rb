@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_23_021831) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_23_022418) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -122,6 +122,29 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_23_021831) do
     t.index ["verification_token"], name: "index_users_on_verification_token", unique: true
   end
 
+  create_table "vote_details", force: :cascade do |t|
+    t.bigint "vote_id", null: false
+    t.bigint "submission_id", null: false
+    t.integer "points"
+    t.integer "rank"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["submission_id"], name: "index_vote_details_on_submission_id"
+    t.index ["vote_id", "submission_id"], name: "index_vote_details_on_vote_id_and_submission_id", unique: true
+    t.index ["vote_id"], name: "index_vote_details_on_vote_id"
+  end
+
+  create_table "votes", force: :cascade do |t|
+    t.bigint "round_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "submitted_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["round_id", "user_id"], name: "index_votes_on_round_id_and_user_id", unique: true
+    t.index ["round_id"], name: "index_votes_on_round_id"
+    t.index ["user_id"], name: "index_votes_on_user_id"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "league_members", "leagues"
@@ -130,4 +153,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_23_021831) do
   add_foreign_key "rounds", "leagues"
   add_foreign_key "submissions", "rounds"
   add_foreign_key "submissions", "users"
+  add_foreign_key "vote_details", "submissions"
+  add_foreign_key "vote_details", "votes"
+  add_foreign_key "votes", "rounds"
+  add_foreign_key "votes", "users"
 end

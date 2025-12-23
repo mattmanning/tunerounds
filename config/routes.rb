@@ -35,6 +35,7 @@ Rails.application.routes.draw do
     end
     resources :rounds do
       resources :submissions, only: [:new, :create, :edit, :update, :destroy]
+      resources :votes, only: [:new, :create, :edit, :update]
     end
   end
 

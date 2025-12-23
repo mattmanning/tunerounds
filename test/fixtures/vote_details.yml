@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  vote: one
+  submission: one
+  points: 1
+  rank: 1
+
+two:
+  vote: two
+  submission: two
+  points: 1
+  rank: 1
