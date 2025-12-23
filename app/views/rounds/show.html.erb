@@ -57,7 +57,7 @@
             <% if @round.user_submitted?(current_user) %>
               <p class="text-green-600 mb-3">You've submitted a song for this round!</p>
             <% else %>
-              <%= link_to "Submit Song", "#", class: "inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700" %>
+              <%= link_to "Submit Song", new_league_round_submission_path(@league, @round), class: "inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700" %>
             <% end %>
           </div>
         <% end %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_22_215533) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_23_021831) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -87,6 +87,26 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_22_215533) do
     t.index ["status"], name: "index_rounds_on_status"
   end
 
+  create_table "submissions", force: :cascade do |t|
+    t.bigint "round_id", null: false
+    t.bigint "user_id", null: false
+    t.string "song_url"
+    t.integer "source_type", null: false
+    t.string "title", null: false
+    t.string "artist", null: false
+    t.string "album"
+    t.string "album_art_url"
+    t.text "personal_note"
+    t.datetime "submitted_at", null: false
+    t.jsonb "metadata", default: {}
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["round_id", "user_id"], name: "index_submissions_on_round_id_and_user_id", unique: true
+    t.index ["round_id"], name: "index_submissions_on_round_id"
+    t.index ["source_type"], name: "index_submissions_on_source_type"
+    t.index ["user_id"], name: "index_submissions_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", null: false
     t.string "password_digest", null: false
@@ -108,4 +128,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_22_215533) do
   add_foreign_key "league_members", "users"
   add_foreign_key "leagues", "users", column: "admin_id"
   add_foreign_key "rounds", "leagues"
+  add_foreign_key "submissions", "rounds"
+  add_foreign_key "submissions", "users"
 end

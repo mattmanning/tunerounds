@@ -86,3 +86,23 @@ FOREIGN KEY ("league_id")
   [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT /*application='Tunerounds'*/[0m
   [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_advisory_unlock(7644224834172267495) /*application='Tunerounds'*/[0m
   [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Tunerounds'*/[0m
+Migrating to CreateSubmissions (20251223021831)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='Tunerounds'*/[0m
+  [1m[35m (16.4ms)[0m  [1m[35mCREATE TABLE "submissions" ("id" bigserial primary key, "round_id" bigint NOT NULL, "user_id" bigint NOT NULL, "song_url" character varying, "source_type" integer NOT NULL, "title" character varying NOT NULL, "artist" character varying NOT NULL, "album" character varying, "album_art_url" character varying, "personal_note" text, "submitted_at" timestamp(6) NOT NULL, "metadata" jsonb DEFAULT '{}', "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_df948f4f83"
+FOREIGN KEY ("round_id")
+  REFERENCES "rounds" ("id")
+, CONSTRAINT "fk_rails_8d85741475"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='Tunerounds'*/[0m
+  [1m[35m (1.7ms)[0m  [1m[35mCREATE INDEX "index_submissions_on_round_id" ON "submissions" ("round_id") /*application='Tunerounds'*/[0m
+  [1m[35m (1.5ms)[0m  [1m[35mCREATE INDEX "index_submissions_on_user_id" ON "submissions" ("user_id") /*application='Tunerounds'*/[0m
+  [1m[35m (1.5ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_submissions_on_round_id_and_user_id" ON "submissions" ("round_id", "user_id") /*application='Tunerounds'*/[0m
+  [1m[35m (1.4ms)[0m  [1m[35mCREATE INDEX "index_submissions_on_source_type" ON "submissions" ("source_type") /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20251223021831') RETURNING "version" /*application='Tunerounds'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT /*application='Tunerounds'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_advisory_unlock(7644224834172267495) /*application='Tunerounds'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Tunerounds'*/[0m
