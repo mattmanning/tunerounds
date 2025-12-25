@@ -3,6 +3,7 @@ class Round < ApplicationRecord
   belongs_to :league
   has_many :submissions, dependent: :destroy
   has_many :votes, dependent: :destroy
+  has_many :point_awards, dependent: :destroy
 
   # Enums
   enum status: { upcoming: 0, submission_open: 1, voting_open: 2, completed: 3 }
@@ -64,6 +65,36 @@ class Round < ApplicationRecord
   def time_until_voting_end
     return 0 if Time.current >= voting_end
     (voting_end - Time.current).to_i
+  end
+
+  def ranked_submissions
+    submissions.includes(:vote_details, :user)
+      .sort_by { |s| [-s.total_points, -s.vote_count] }
+  end
+
+  def winner
+    ranked_submissions.first
+  end
+
+  def award_league_points!
+    return unless results_available?
+    return if league_points_awarded?
+
+    ranked_submissions.each_with_index do |submission, index|
+      placement = index + 1
+      points = league.points_for_placement(placement)
+
+      if points && points > 0
+        league_member = league.league_members.find_by(user: submission.user)
+        league_member&.add_points!(points, self)
+      end
+    end
+
+    update!(league_points_awarded: true)
+  end
+
+  def league_points_awarded?
+    !!league_points_awarded
   end
 
   private

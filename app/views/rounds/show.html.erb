@@ -84,18 +84,55 @@
           <% if @submissions.any? %>
             <div class="space-y-4">
               <% @submissions.each_with_index do |submission, index| %>
-                <div class="border border-gray-200 rounded-lg p-4">
+                <% placement = index + 1 %>
+                <% league_points = @league.points_for_placement(placement) %>
+                <div class="border-2 <%= placement == 1 ? 'border-yellow-400 bg-yellow-50' : placement == 2 ? 'border-gray-400 bg-gray-50' : placement == 3 ? 'border-orange-400 bg-orange-50' : 'border-gray-200' %> rounded-lg p-4">
                   <div class="flex items-start justify-between">
-                    <div>
-                      <h3 class="font-semibold text-gray-900"><%= submission.title %></h3>
-                      <p class="text-sm text-gray-600"><%= submission.artist %></p>
-                      <p class="text-sm text-gray-500 mt-1">Submitted by <%= submission.user.display_name %></p>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-3 mb-2">
+                        <span class="text-3xl font-bold <%= placement == 1 ? 'text-yellow-600' : placement == 2 ? 'text-gray-600' : placement == 3 ? 'text-orange-600' : 'text-gray-900' %>">#<%= placement %></span>
+                        <div>
+                          <h3 class="text-xl font-semibold text-gray-900"><%= submission.title %></h3>
+                          <p class="text-sm text-gray-600"><%= submission.artist %></p>
+                        </div>
+                      </div>
+                      <p class="text-sm text-gray-500">Submitted by <%= submission.user.display_name %></p>
                       <% if submission.personal_note.present? %>
                         <p class="text-sm text-gray-700 mt-2 italic">"<%= submission.personal_note %>"</p>
                       <% end %>
+
+                      <% if submission.youtube? && submission.youtube_video_id %>
+                        <div class="mt-3 aspect-video bg-black rounded-lg overflow-hidden max-w-md">
+                          <iframe
+                            width="100%"
+                            height="100%"
+                            src="<%= submission.embed_url %>"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                          </iframe>
+                        </div>
+                      <% elsif submission.song_url.present? %>
+                        <div class="mt-3">
+                          <a href="<%= submission.song_url %>" target="_blank" rel="noopener" class="text-blue-600 hover:underline">
+                            Listen on <%= submission.source_type.titleize %>
+                          </a>
+                        </div>
+                      <% end %>
                     </div>
-                    <div class="text-right">
-                      <span class="text-2xl font-bold text-gray-900">#<%= index + 1 %></span>
+
+                    <div class="text-right ml-6">
+                      <div class="bg-white rounded-lg p-3 shadow-sm border border-gray-200">
+                        <p class="text-xs text-gray-500 uppercase font-medium">Vote Points</p>
+                        <p class="text-2xl font-bold text-blue-600"><%= submission.total_points %></p>
+                        <p class="text-xs text-gray-500 mt-1"><%= pluralize(submission.vote_count, 'vote') %></p>
+                        <% if league_points > 0 %>
+                          <div class="mt-2 pt-2 border-t border-gray-200">
+                            <p class="text-xs text-gray-500 uppercase font-medium">League Points</p>
+                            <p class="text-xl font-bold text-green-600">+<%= league_points %></p>
+                          </div>
+                        <% end %>
+                      </div>
                     </div>
                   </div>
                 </div>

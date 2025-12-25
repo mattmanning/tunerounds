@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_23_022418) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_23_023713) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,6 +49,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_23_022418) do
     t.integer "status", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "league_points", default: 0, null: false
     t.index ["league_id", "user_id"], name: "index_league_members_on_league_id_and_user_id", unique: true
     t.index ["league_id"], name: "index_league_members_on_league_id"
     t.index ["user_id"], name: "index_league_members_on_user_id"
@@ -70,6 +71,18 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_23_022418) do
     t.index ["privacy"], name: "index_leagues_on_privacy"
   end
 
+  create_table "point_awards", force: :cascade do |t|
+    t.bigint "league_member_id", null: false
+    t.bigint "round_id", null: false
+    t.integer "points", null: false
+    t.integer "placement", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["league_member_id", "round_id"], name: "index_point_awards_on_league_member_id_and_round_id", unique: true
+    t.index ["league_member_id"], name: "index_point_awards_on_league_member_id"
+    t.index ["round_id"], name: "index_point_awards_on_round_id"
+  end
+
   create_table "rounds", force: :cascade do |t|
     t.bigint "league_id", null: false
     t.integer "round_number", null: false
@@ -82,6 +95,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_23_022418) do
     t.integer "status", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "league_points_awarded", default: false, null: false
     t.index ["league_id", "round_number"], name: "index_rounds_on_league_id_and_round_number", unique: true
     t.index ["league_id"], name: "index_rounds_on_league_id"
     t.index ["status"], name: "index_rounds_on_status"
@@ -150,6 +164,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_23_022418) do
   add_foreign_key "league_members", "leagues"
   add_foreign_key "league_members", "users"
   add_foreign_key "leagues", "users", column: "admin_id"
+  add_foreign_key "point_awards", "league_members"
+  add_foreign_key "point_awards", "rounds"
   add_foreign_key "rounds", "leagues"
   add_foreign_key "submissions", "rounds"
   add_foreign_key "submissions", "users"

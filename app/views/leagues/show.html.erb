@@ -66,7 +66,34 @@
       <% end %>
     </div>
 
-    <div class="lg:col-span-1">
+    <div class="lg:col-span-1 space-y-6">
+      <div class="bg-white border border-gray-200 rounded-lg p-6">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Leaderboard</h2>
+        <% leaderboard = @league.leaderboard %>
+        <% if leaderboard.any? %>
+          <div class="space-y-3">
+            <% leaderboard.each_with_index do |member, index| %>
+              <div class="flex items-center justify-between <%= 'bg-yellow-50 -mx-2 px-2 py-1 rounded' if index == 0 %>">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg font-bold <%= index == 0 ? 'text-yellow-600' : index == 1 ? 'text-gray-600' : index == 2 ? 'text-orange-600' : 'text-gray-400' %> w-6">
+                    <%= index + 1 %>.
+                  </span>
+                  <span class="text-gray-900 <%= 'font-semibold' if index == 0 %>"><%= member.user.display_name %></span>
+                  <% if member.user == @league.admin %>
+                    <span class="text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded">Admin</span>
+                  <% end %>
+                </div>
+                <span class="font-bold <%= index == 0 ? 'text-yellow-600 text-lg' : 'text-gray-900' %>">
+                  <%= member.league_points %> pts
+                </span>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-gray-600 text-sm">No scores yet. Complete a round to see the leaderboard!</p>
+        <% end %>
+      </div>
+
       <div class="bg-white border border-gray-200 rounded-lg p-6">
         <h2 class="text-xl font-semibold text-gray-900 mb-4">Members (<%= @members.count %>)</h2>
         <ul class="space-y-2">

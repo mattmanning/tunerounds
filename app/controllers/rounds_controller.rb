@@ -9,7 +9,13 @@ class RoundsController < ApplicationController
 
   def show
     authorize @round
-    @submissions = @round.submissions.includes(:user)
+
+    if @round.results_available?
+      @round.award_league_points! unless @round.league_points_awarded?
+      @submissions = @round.ranked_submissions
+    else
+      @submissions = @round.submissions.includes(:user)
+    end
   end
 
   def new

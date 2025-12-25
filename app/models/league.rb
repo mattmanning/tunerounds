@@ -37,12 +37,16 @@ class League < ApplicationRecord
   end
 
   def leaderboard
-    # Calculate total points for each user across all completed rounds
-    users.joins(:submissions)
-      .joins("INNER JOIN vote_details ON submissions.id = vote_details.submission_id")
-      .select("users.*, SUM(vote_details.points) as total_points")
-      .group("users.id")
-      .order("total_points DESC")
+    league_members.active_members.by_points.includes(:user)
+  end
+
+  def points_for_placement(placement)
+    config = points_config || default_points_config
+    config[placement.to_s]&.to_i || 0
+  end
+
+  def default_points_config
+    { "1" => 10, "2" => 7, "3" => 5, "4" => 3, "5" => 1 }
   end
 
   private

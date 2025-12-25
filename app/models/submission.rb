@@ -25,6 +25,19 @@ class Submission < ApplicationRecord
   scope :by_user, ->(user) { where(user: user) }
 
   # Instance methods
+  def total_points
+    vote_details.sum(:points) || 0
+  end
+
+  def vote_count
+    vote_details.count
+  end
+
+  def average_points
+    return 0 if vote_count.zero?
+    (total_points.to_f / vote_count).round(2)
+  end
+
   def playable_url
     case source_type.to_sym
     when :youtube
