@@ -8,7 +8,7 @@ class Submission < ApplicationRecord
   has_one_attached :album_art
 
   # Enums
-  enum source_type: { youtube: 0, bandcamp: 1, soundcloud: 2, upload: 3, other_url: 4 }
+  enum :source_type, { youtube: 0, bandcamp: 1, soundcloud: 2, upload: 3, other_url: 4 }
 
   # Validations
   validates :title, :artist, :source_type, presence: true

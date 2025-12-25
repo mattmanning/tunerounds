@@ -4,7 +4,7 @@ class LeagueMember < ApplicationRecord
   has_many :point_awards, dependent: :destroy
 
   # Enums
-  enum status: { pending: 0, active: 1, removed: 2 }
+  enum :status, { pending: 0, active: 1, removed: 2 }
 
   # Validations
   validates :league_id, uniqueness: { scope: :user_id }

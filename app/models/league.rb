@@ -6,7 +6,7 @@ class League < ApplicationRecord
   has_many :rounds, dependent: :destroy
 
   # Enums
-  enum privacy: { public: 0, private: 1, invite_only: 2 }
+  enum :privacy, { public: 0, private: 1, invite_only: 2 }, prefix: true
 
   # Validations
   validates :name, presence: true

@@ -1,7 +1,7 @@
 class LeaguePolicy < ApplicationPolicy
   def show?
     # Can view if: admin, member, or public league
-    record.admin == user || record.member?(user) || record.public?
+    record.admin == user || record.member?(user) || record.privacy_public?
   end
 
   def create?

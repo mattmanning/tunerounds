@@ -6,7 +6,7 @@ class Round < ApplicationRecord
   has_many :point_awards, dependent: :destroy
 
   # Enums
-  enum status: { upcoming: 0, submission_open: 1, voting_open: 2, completed: 3 }
+  enum :status, { upcoming: 0, submission_open: 1, voting_open: 2, completed: 3 }
 
   # Validations
   validates :theme, presence: true

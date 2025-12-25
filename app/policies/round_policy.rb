@@ -1,7 +1,7 @@
 class RoundPolicy < ApplicationPolicy
   def show?
     # Can view if league member or public league
-    record.league.member?(user) || record.league.public?
+    record.league.member?(user) || record.league.privacy_public?
   end
 
   def create?
