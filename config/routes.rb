@@ -40,7 +40,7 @@ Rails.application.routes.draw do
   end
 
   # League invitations
-  get "join/:invite_code", to: "league_invitations#show", as: :join_league
+  get "join/:invite_code", to: "league_invitations#show", as: :league_invitation
 
   # Defines the root path route ("/")
   root "pages#home"
