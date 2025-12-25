@@ -2,6 +2,7 @@ class RoundsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_league
   before_action :set_round, only: [:show, :edit, :update, :destroy]
+  before_action :convert_dates_to_datetime, only: [:create, :update]
 
   def index
     @rounds = @league.rounds.ordered
@@ -73,5 +74,17 @@ class RoundsController < ApplicationController
       :voting_start,
       :voting_end
     )
+  end
+
+  def convert_dates_to_datetime
+    return unless params[:round]
+
+    [:submission_start, :submission_end, :voting_start, :voting_end].each do |field|
+      if params[:round][field].present?
+        date_str = params[:round][field]
+        # Convert date string to datetime at midnight
+        params[:round][field] = Date.parse(date_str).beginning_of_day
+      end
+    end
   end
 end
