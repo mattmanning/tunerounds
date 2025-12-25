@@ -1,7 +1,7 @@
 class SubmissionsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_round
-  before_action :set_submission, only: [:show, :edit, :update, :destroy]
+  before_action :set_submission, only: [:edit, :update, :destroy]
 
   def new
     @submission = @round.submissions.new
