@@ -29,7 +29,7 @@ gem "pundit"
 gem "rack-attack"
 
 # URL metadata extraction
-gem "yt", "~> 0.33"  # YouTube API
+gem "yt", "~> 0.34"  # YouTube API
 
 # Audio metadata (requires: brew install taglib)
 # gem "taglib-ruby"
