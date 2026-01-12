@@ -164,7 +164,7 @@ GEM
     mini_magick (5.3.1)
       logger
     mini_mime (1.1.5)
-    minitest (6.0.0)
+    minitest (6.0.1)
       prism (~> 1.5)
     msgpack (1.8.0)
     net-imap (0.6.2)
@@ -368,7 +368,7 @@ GEM
     websocket-extensions (0.1.5)
     xpath (3.2.0)
       nokogiri (~> 1.8)
-    yt (0.34.0)
+    yt (0.34.1)
       activesupport
     zeitwerk (2.7.4)
 
@@ -405,7 +405,7 @@ DEPENDENCIES
   tzinfo-data
   view_component
   web-console
-  yt (~> 0.33)
+  yt (~> 0.34)
 
 BUNDLED WITH
    2.4.10
